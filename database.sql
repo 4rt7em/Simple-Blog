@@ -1,11 +1,13 @@
 DROP TABLE IF EXISTS posts CASCADE;
 DROP TABLE IF EXISTS users CASCADE;
+DROP TABLE IF EXISTS session CASCADE;
 
 CREATE TABLE users (
   id SERIAL PRIMARY KEY,
   name VARCHAR(255),
   email VARCHAR(255) UNIQUE NOT NULL,
-  password_hash TEXT NOT NULL
+  password_hash TEXT NOT NULL,
+  role VARCHAR(20) NOT NULL DEFAULT 'USER'
 );
 
 CREATE TABLE posts (
@@ -18,3 +20,10 @@ CREATE TABLE posts (
     REFERENCES users(id)
     ON DELETE CASCADE
 );
+
+CREATE TABLE session (
+  sid varchar PRIMARY KEY,
+  sess json NOT NULL,
+  expire timestamp NOT NULL
+);
+

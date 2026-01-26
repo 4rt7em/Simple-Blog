@@ -1,27 +1,47 @@
 import express from 'express';
-import { postsRouter } from './src/post/post.controller.js';
+
 import dotenv from 'dotenv';
 import { checkDbConnection } from './db.js';
+import { sessionMiddleware } from './src/config/session.js';
+import { postsRouter } from './src/post/post.controller.js';
+import { authRouter } from './src/auth/auth.routes.js';
+import { errorHandler } from './src/middleware/errorHandler.js';
 
+import { securityHeaders } from './src/middleware/securityHeaders.js';
 
 dotenv.config();
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-async function main(){
+async function main() {
   await checkDbConnection(); // stop server if DB is down
 
-  app.use(express.json())
-  app.use('/api/posts', postsRouter)
+  app.use(express.json());
 
-  app.use((req,res)=>{
-    res.status(404).json({message: 'Not Found'})
-  })
+  // session middleware come before routes
+  app.use(sessionMiddleware);
 
-  app.listen(PORT, ()=>{
-    console.log(`Server is running on port ${PORT}`)
-  })
+  // security headers (global)
+  app.use(securityHeaders);
+
+  // authentication routes
+  app.use('/auth', authRouter);
+
+  // posts routes
+  app.use('/api/posts', postsRouter);
+
+  // 404 handler
+  app.use((req, res) => {
+    res.status(404).json({ message: 'Not Found' });
+  });
+
+  // global error handler
+  app.use(errorHandler);
+
+  app.listen(PORT, () => {
+    console.log(`Server is running on port ${PORT}`);
+  });
 }
 
 main();
