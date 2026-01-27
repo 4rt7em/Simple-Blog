@@ -31,4 +31,5 @@ A simple blog platform backend built with **Node.js**, **Express**, and **Postgr
 - Session table used by `connect-pg-simple`
 
 ## scripts
-npm run dev
+npm run dev - for running.
+npm run test - for testing.

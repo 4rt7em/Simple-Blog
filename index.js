@@ -14,7 +14,7 @@ dotenv.config();
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-async function main() {
+async function setupApp() {
   await checkDbConnection(); // stop server if DB is down
 
   app.use(express.json());
@@ -39,9 +39,16 @@ async function main() {
   // global error handler
   app.use(errorHandler);
 
-  app.listen(PORT, () => {
-    console.log(`Server is running on port ${PORT}`);
+  return app;
+}
+
+//run server only if not testing
+if (process.env.NODE_ENV !== 'test') {
+  setupApp().then(() => {
+    app.listen(PORT, () => {
+      console.log(`Server is running on port ${PORT}`);
+    });
   });
 }
 
-main();
+export { setupApp };
