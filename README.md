@@ -17,6 +17,7 @@ A simple blog platform backend built with **Node.js**, **Express**, and **Postgr
 - Create posts (title + content)
 - Each post belongs to the logged-in user
 - Server-side validation: title and content are required
+- Deletion and editing are possible (if requested post belongs to corresponding user and they authorized)
 
 ### Security & Middleware
 - Authentication middleware (`requireAuth`)
