@@ -17,7 +17,7 @@ beforeAll(async () => {
 });
 
 afterAll(async () => {
-  await pool.end(); // close BD connection
+  await pool.end(); // close DB connection
 });
 
 describe('Auth API Integration', () => {
